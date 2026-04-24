@@ -43,7 +43,7 @@ mission_controller:
     deadman_axis_indices: [2, 5]
     deadman_pressed_threshold: 0.5
     manual_linear_axis: 1
-    manual_angular_axis: 3
+    manual_angular_axis: 0
     manual_linear_scale: 0.25
     manual_angular_scale: 0.7
     manual_capture_button_index: 2
