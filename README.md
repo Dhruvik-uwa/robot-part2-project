@@ -5,7 +5,7 @@ This workspace is for AUTO4508 Part 2 on the Pioneer robot.
 It contains:
 
 - `ariaNode`: supplied C++ ROS 2 bridge from `/cmd_vel` to the Pioneer through AriaCoda.
-- `team15_part2`: GPS waypoint mission controller with lidar safety, joystick mode switching, marker/object photos, and journey summaries.
+- `team15_part2`: GPS waypoint mission controller with joystick mode switching, dead-man safety, and return-to-home.
 
 ## WSL Location
 
@@ -39,14 +39,8 @@ Before autonomous driving, verify the real topic names:
 ```bash
 ros2 topic list
 ros2 topic echo /fix
-ros2 topic echo /scan
 ros2 topic echo /joy
-ros2 topic hz /camera/image_raw
 ```
-
-The mission launch includes a GPS NMEA bridge that reads `/dev/ttyACM0` and publishes
-`/fix`. If `/fix` is present but still has no latitude/longitude, move the robot outside
-and wait for the GPS receiver to acquire a valid fix.
 
 If the names differ, edit:
 
@@ -69,6 +63,7 @@ waypoints_flat: [
 ```
 
 The robot automatically records its starting GPS position as home and returns to it after the last waypoint.
+For quick stand-testing, the config currently includes temporary placeholder waypoints.
 
 ## Run The System
 
@@ -111,7 +106,7 @@ Then update `auto_button_index`, `manual_button_index`, and `deadman_axis_indice
 
 ## Output
 
-Photos and journey logs are saved in:
+Journey logs are saved in:
 
 ```bash
 /root/ros2_ws/captured_objects
@@ -128,5 +123,4 @@ Keep the robot on blocks for the first motor test. Confirm:
 
 1. `/cmd_vel` reaches `ariaNode`.
 2. Releasing the dead-man switch stops the robot.
-3. Lidar stop distance works with a person/object in front.
-4. Manual mode can take over immediately.
+3. Manual mode can take over immediately.

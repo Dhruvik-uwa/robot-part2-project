@@ -478,11 +478,24 @@ class MissionController(Node):
             f"Reached waypoint {self.current_target_index + 1}/{len(self.waypoints)} "
             f"within {distance_to_target:.2f} m."
         )
-        event = self.capture_waypoint_event(waypoint, distance_to_target)
+        # For the current milestone we only need waypoint progression, so
+        # arrival records are saved without depending on camera captures.
+        event = WaypointEvent(
+            index=self.current_target_index + 1,
+            latitude=waypoint[0],
+            longitude=waypoint[1],
+            reached_at=datetime.now().isoformat(timespec="seconds"),
+            distance_to_target_m=distance_to_target,
+            marker_image=None,
+            annotated_image=None,
+            marker_distance_m=None,
+            extra_object_colour=None,
+            extra_object_shape=None,
+            extra_object_distance_from_marker_m=None,
+            extra_object_image=None,
+        )
         self.events.append(event)
         self.current_target_index += 1
-        # Keep the cone on the robot's right by driving a short left-curving pass
-        # after capturing the waypoint marker image.
         self.pass_until = time.time() + self.marker_pass_duration_sec
 
     def capture_manual_waypoint(self):

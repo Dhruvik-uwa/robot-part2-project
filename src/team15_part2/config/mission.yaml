@@ -6,9 +6,10 @@ mission_controller:
     joy_topic: /joy
     image_topic: /camera/image_raw
 
-    # Replace these with the real GPS coordinates before the marked run.
+    # Temporary nearby test waypoints for stand testing.
+    # Replace with real recorded GPS waypoints before the real run.
     # Format is [lat1, lon1, lat2, lon2, ...].
-    waypoints_flat: []
+    waypoints_flat: [-31.980100, 115.817200, -31.980110, 115.817210]
 
     waypoint_radius_m: 1.5
     return_radius_m: 1.5
@@ -24,16 +25,16 @@ mission_controller:
     front_sector_deg: 35.0
     side_sector_deg: 80.0
 
-    weave_enabled: true
+    weave_enabled: false
     weave_leg_start_index: 0
     weave_leg_end_index: 1
     weave_cone_distance_m: 1.6
     weave_turn_rate: 0.55
     weave_forward_speed: 0.18
 
-    marker_pass_duration_sec: 2.0
-    marker_pass_linear_speed: 0.18
-    marker_pass_angular_speed: 0.25
+    marker_pass_duration_sec: 0.0
+    marker_pass_linear_speed: 0.0
+    marker_pass_angular_speed: 0.0
 
     # These button indices should match the controller mapping you already verified on /joy.
     # Physical labels vary across Xbox, PS-style, and generic USB pads, so prefer index checks.
@@ -51,14 +52,6 @@ mission_controller:
     camera_horizontal_fov_deg: 69.0
     min_object_area_px: 500.0
     photo_cooldown_sec: 1.0
-    capture_objects_in_path: true
+    capture_objects_in_path: false
     object_in_path_max_distance_m: 2.0
     path_capture_cooldown_sec: 3.0
-
-gps_nmea_bridge:
-  ros__parameters:
-    port: /dev/ttyACM0
-    baud: 9600
-    fix_topic: /fix
-    frame_id: gps_link
-    read_timeout_sec: 1.0
