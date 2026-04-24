@@ -22,6 +22,7 @@ setup(
     entry_points={
         "console_scripts": [
             "mission_controller = team15_part2.mission_controller:main",
+            "nmea_gps_node = team15_part2.nmea_gps_node:main",
         ],
     },
 )

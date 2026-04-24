@@ -45,7 +45,7 @@ mission_controller:
     manual_angular_axis: 3
     manual_linear_scale: 0.25
     manual_angular_scale: 0.7
-    manual_capture_button_index: 0
+    manual_capture_button_index: 2
 
     save_dir: /root/ros2_ws/captured_objects
     camera_horizontal_fov_deg: 69.0
@@ -54,3 +54,11 @@ mission_controller:
     capture_objects_in_path: true
     object_in_path_max_distance_m: 2.0
     path_capture_cooldown_sec: 3.0
+
+gps_nmea_bridge:
+  ros__parameters:
+    port: /dev/ttyACM0
+    baud: 9600
+    fix_topic: /fix
+    frame_id: gps_link
+    read_timeout_sec: 1.0

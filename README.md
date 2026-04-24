@@ -44,6 +44,10 @@ ros2 topic echo /joy
 ros2 topic hz /camera/image_raw
 ```
 
+The mission launch includes a GPS NMEA bridge that reads `/dev/ttyACM0` and publishes
+`/fix`. If `/fix` is present but still has no latitude/longitude, move the robot outside
+and wait for the GPS receiver to acquire a valid fix.
+
 If the names differ, edit:
 
 ```bash

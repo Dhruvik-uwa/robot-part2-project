@@ -121,7 +121,7 @@ class MissionController(Node):
                 ("manual_angular_axis", 3),
                 ("manual_linear_scale", 0.25),
                 ("manual_angular_scale", 0.7),
-                ("manual_capture_button_index", 0),
+                ("manual_capture_button_index", 2),
                 ("save_dir", "/root/ros2_ws/captured_objects"),
                 ("camera_horizontal_fov_deg", 69.0),
                 ("min_object_area_px", 500.0),

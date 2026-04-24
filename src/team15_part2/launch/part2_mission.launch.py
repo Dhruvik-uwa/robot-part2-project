@@ -13,6 +13,13 @@ def generate_launch_description():
         [
             Node(
                 package="team15_part2",
+                executable="nmea_gps_node",
+                name="gps_nmea_bridge",
+                output="screen",
+                parameters=[config],
+            ),
+            Node(
+                package="team15_part2",
                 executable="mission_controller",
                 name="mission_controller",
                 output="screen",
